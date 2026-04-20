@@ -1,0 +1,43 @@
+<div class="booking-container">
+  <div class="booking-card">
+    <div class="booking-header">
+      <h2>Reserve Your Glow</h2>
+      <p>Select your preferred service and time</p>
+    </div>
+
+    <form (ngSubmit)="onConfirm()" #bookingForm="ngForm">
+      <div class="form-section">
+        <label>Select Service</label>
+        <select class="custom-select" name="service" [(ngModel)]="bookingData.service">
+          <option value="Hydrating Facial">Hydrating Facial</option>
+          <option value="Dermatology Consultation">Dermatology Consultation</option>
+          <option value="Face Massage">Soothing Face Massage</option>
+        </select>
+      </div>
+
+      <div class="datetime-grid">
+        <div class="form-section">
+          <label>Date</label>
+          <input type="date" class="custom-input" name="date" [(ngModel)]="bookingData.date" required>
+        </div>
+        <div class="form-section">
+          <label>Time Slot</label>
+          <select class="custom-select" name="time" [(ngModel)]="bookingData.time">
+            <option>10:00 AM</option>
+            <option>12:00 PM</option>
+            <option>03:00 PM</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <label>Full Name</label>
+        <input type="text" placeholder="Enter your name" class="custom-input" name="name" [(ngModel)]="bookingData.name" required>
+      </div>
+
+      <button type="submit" class="btn-confirm" [disabled]="!bookingForm.valid">
+        Confirm Appointment
+      </button>
+    </form>
+  </div>
+</div>

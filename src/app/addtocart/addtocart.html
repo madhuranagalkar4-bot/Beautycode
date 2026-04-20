@@ -1,0 +1,44 @@
+<div class="cart-wrapper">
+  <div class="cart-header">
+    <h2>Shopping Cart ({{ cartItems.length }} Items)</h2>
+    <button class="continue-btn" routerLink="/products">← Continue Shopping</button>
+  </div>
+
+  <div *ngIf="cartItems.length === 0" class="empty-state">
+    <img src="\images (1).png" alt="Empty Cart">
+    <p>your cart is empty!</p>
+    <button routerLink="/products">Shop Now</button>
+  </div>
+
+  <div class="cart-content" *ngIf="cartItems.length > 0">
+    <div class="items-list">
+      <div class="cart-item" *ngFor="let item of cartItems; let i = index">
+        <img [src]="item.image" [alt]="item.name" class="item-img">
+        <div class="item-info">
+          <h3>{{ item.name }}</h3>
+          <p class="category">{{ item.category }}</p>
+          <span class="price">₹{{ item.price }}</span>
+        </div>
+        <button class="remove-btn" (click)="removeItem(i)">×</button>
+      </div>
+    </div>
+
+    <div class="cart-summary">
+      <h3>Order Summary</h3>
+      <div class="summary-row">
+        <span>Subtotal:</span>
+        <span>₹{{ total }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Delivery:</span>
+        <span class="free">FREE</span>
+      </div>
+      <hr>
+      <div class="summary-row total">
+        <span>Total:</span>
+        <span>₹{{ total }}</span>
+      </div>
+      <button class="checkout-btn" (click)="checkout()">Place Order</button>
+    </div>
+  </div>
+</div>

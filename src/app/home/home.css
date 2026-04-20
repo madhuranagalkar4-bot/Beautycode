@@ -1,0 +1,257 @@
+/* =========================================
+   1. Container and Background Styling
+   ========================================= */
+.home-wrapper {
+  padding: 40px 8%; 
+  background: linear-gradient(135deg, #fffafb 0%, #ffffff 100%);
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.project-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  width: 100%;
+}
+
+/* =========================================
+   2. Left Content (Text & Buttons)
+   ========================================= */
+.hero-content {
+  flex: 1.2;
+}
+
+.animate-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.8rem;
+  color: #2d2d2d;
+  margin-bottom: 5px;
+  line-height: 1.1;
+}
+
+.tagline {
+  font-size: 1.3rem;
+  color: #d63384;
+  font-weight: 600;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+.description {
+  font-size: 1.1rem;
+  color: #666;
+  line-height: 1.7;
+  max-width: 500px;
+  margin-bottom: 30px;
+}
+
+/* Stats Section */
+.hero-stats {
+  display: flex;
+  gap: 25px;
+  margin-bottom: 35px;
+}
+
+.stat-item {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #444;
+  border-left: 3px solid #d63384;
+  padding-left: 12px;
+}
+
+/* Buttons Styling */
+.cta-group {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.btn-explore {
+  background: #d63384;
+  color: white;
+  padding: 14px 35px;
+  border-radius: 50px;
+  border: 2px solid #d63384;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(214, 51, 132, 0.2);
+}
+
+.btn-login {
+  background: transparent;
+  color: #d63384;
+  padding: 14px 35px;
+  border-radius: 50px;
+  border: 2px solid #d63384;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-explore:hover, .btn-login:hover {
+  transform: translateY(-3px);
+}
+
+.btn-login:hover {
+  background: #fff0f5;
+}
+
+/* =========================================
+   3. Right Side (Large Poster Image)
+   ========================================= */
+.hero-visuals {
+  flex: 1.5;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.poster-container {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+  border: 10px solid white;
+}
+
+.poster-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.poster-container:hover .poster-img {
+  transform: scale(1.03);
+}
+
+/* =========================================
+   4. Modal / Login Box Styling (UPDATED)
+   ========================================= */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.6); /* Slightly darker for focus */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px); /* Professional blur effect */
+}
+
+.login-box {
+  background: white;
+  padding: 50px 40px;
+  border-radius: 24px;
+  width: 95%;
+  max-width: 420px;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  text-align: left; /* Aligned left for a cleaner look */
+}
+
+.login-box h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: #2d2d2d;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.login-box p {
+  text-align: center;
+  color: #777;
+  font-size: 0.9rem;
+  margin-bottom: 30px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 8px;
+  margin-left: 5px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1.5px solid #eee;
+  border-radius: 12px;
+  font-size: 1rem;
+  background: #fdfdfd;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.login-box input:focus {
+  outline: none;
+  border-color: #d63384;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(214, 51, 132, 0.1);
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px; right: 25px;
+  font-size: 22px;
+  color: #999;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.close-btn:hover {
+  color: #d63384;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 15px;
+  background: #d63384;
+  color: white;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 20px rgba(214, 51, 132, 0.2);
+}
+
+.btn-submit:hover {
+  background: #bd216f;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(214, 51, 132, 0.3);
+}
+
+/* =========================================
+   5. Responsive Design
+   ========================================= */
+@media (max-width: 1024px) {
+  .project-hero {
+    flex-direction: column;
+    text-align: center;
+  }
+  .hero-stats, .cta-group, .hero-visuals {
+    justify-content: center;
+  }
+  .poster-container {
+    max-width: 85%;
+  }
+}

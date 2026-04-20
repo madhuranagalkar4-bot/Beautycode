@@ -1,0 +1,53 @@
+<div class="contact-container">
+  <div class="contact-box">
+    
+    <div class="contact-info">
+      <h2>Get in Touch</h2>
+      <p>Have questions about GlowCare? We'd love to help you shine!</p>
+      
+      <div class="info-item">
+        <span class="icon">📍</span>
+        <p>Pune, Maharashtra, India</p>
+      </div>
+      
+      <div class="info-item">
+        <span class="icon">📞</span>
+        <p>+91 98765 43210</p>
+      </div>
+      
+      <div class="info-item">
+        <span class="icon">✉️</span>
+        <p>support@beautycart.com</p>
+      </div>
+
+      <div class="social-links">
+        <p>Follow us:</p>
+        <div class="icons">
+          <a href="#">Instagram</a> | <a href="#">Facebook</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <form (submit)="$event.preventDefault()">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" [(ngModel)]="contactData.name" name="name" placeholder="Enter your name">
+        </div>
+        
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" [(ngModel)]="contactData.email" name="email" placeholder="Enter your email">
+        </div>
+        
+        <div class="form-group">
+          <label>Message</label>
+          <textarea rows="4" [(ngModel)]="contactData.message" name="message" placeholder="How can we help you?"></textarea>
+        </div>
+        
+        <button type="submit" class="send-btn" (click)="onSubmit()">Send Message</button>
+      </form>
+    </div>
+
+  </div>
+</div>

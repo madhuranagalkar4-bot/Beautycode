@@ -1,0 +1,47 @@
+<div class="home-wrapper">
+  <div class="project-hero">
+    <div class="hero-content">
+      <h1 class="animate-title">The Beauty Cart</h1>
+      <p class="tagline">Elevate Your Natural Glow</p>
+      <p class="description">
+        Premium Skincare & Professional Beauty Services curated just for you. 
+        Discover our organic range and expert treatments.
+      </p>
+      
+      <div class="hero-stats">
+        <div class="stat-item">100% Organic</div>
+        <div class="stat-item">Expert Care</div>
+        <div class="stat-item">Top Rated</div>
+      </div>
+      
+      <div class="cta-group">
+        <button class="btn-explore">Explore Now</button>
+        <button class="btn-login" (click)="openLogin()">Login</button>
+      </div>
+    </div>
+
+    <div class="hero-visuals">
+      <div class="poster-container">
+        <img src="\Gemini_Generated_Image_wo8ttswo8ttswo8t.png" alt="Beauty Cart Poster" class="poster-img">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="isModalOpen">
+  <div class="login-box">
+    <span class="close-btn" (click)="closeLogin()">&times;</span>
+    <h2>Login</h2>
+    <form (submit)="$event.preventDefault()">
+      <div class="input-group">
+        <label>User ID</label>
+        <input type="text" [(ngModel)]="userId" name="userId" placeholder="Enter User ID">
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" [(ngModel)]="password" name="password" placeholder="Enter Password">
+      </div>
+      <button type="submit" class="btn-submit" (click)="onLogin()">Login</button>
+    </form>
+  </div>
+</div>
